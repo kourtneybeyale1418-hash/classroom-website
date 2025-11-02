@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mrs. K's 1-Year-Old Classroom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FFF9C4 0%, #87CEEB 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #FF6B6B;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-image {
+            width: 300px;
+            height: 300px;
+            background: #FFE5E5;
+            border-radius: 50%;
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            background: #FF6B6B;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #FF5252;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: #FFF9E6;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #FF6B6B;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%);
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: #FFB6C1;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-text h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .philosophy {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .philosophy h3 {
+            color: #FF6B6B;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy ul {
+            list-style: none;
+        }
+
+        .philosophy li {
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        /* Schedule Section */
+        .schedule {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFE5E5 100%);
+        }
+
+        .schedule h2 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .schedule-table {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.3rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 1.1rem;
+        }
+
+        tr:hover {
+            background: #FFF9E6;
+        }
+
+        .time-col {
+            font-weight: bold;
+            color: #FF6B6B;
+        }
+
+        .icon-col {
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        /* Parent Resources Section */
+        .resources {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #FFE5F1 0%, #FFF9C4 100%);
+        }
+
+        .resources h2 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .resources-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .resource-card h3 {
+            color: #FF6B6B;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .resource-card ul {
+            list-style: none;
+        }
+
+        .resource-card li {
+            padding: 0.8rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Multimedia Section */
+        .multimedia {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #E3F2FD 0%, #E8F5E9 100%);
+        }
+
+        .multimedia h2 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .multimedia-intro {
+            text-align: center;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .video-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #FFB6C1, #FFA07A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h3 {
+            color: #FF6B6B;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #667eea;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            td, th {
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home" onclick="showSection('home')">🏠 Home</a></li>
+            <li><a href="#about" onclick="showSection('about')">👋 About</a></li>
+            <li><a href="#schedule" onclick="showSection('schedule')">📅 Schedule</a></li>
+            <li><a href="#resources" onclick="showSection('resources')">📚 Resources</a></li>
+            <li><a href="#multimedia" onclick="showSection('multimedia')">🎬 Activities</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="hero">
+            <h1>Welcome to Mrs. K's 1-Year-Old Classroom!</h1>
+            <p>A safe, nurturing, and fun environment where your little ones can learn, explore, and grow.</p>
+            <div class="hero-image">🧸</div>
+            <a href="#about" onclick="showSection('about')" class="btn">Meet Mrs. K</a>
+        </div>
+
+        <div class="features">
+            <h2>What Makes Our Classroom Special</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧸</div>
+                    <h3>Play & Learn</h3>
+                    <p>Safe, engaging play-based learning activities designed for curious toddlers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Whole-Child Growth</h3>
+                    <p>Supporting academic, social-emotional, and physical development</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👪</div>
+                    <h3>Family Involvement</h3>
+                    <p>Strong parent communication and support every step of the way</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section hidden">
+        <div class="about">
+            <div class="about-content">
+                <div class="about-image">👩‍🏫</div>
+                <div class="about-text">
+                    <h2>Meet Mrs. K</h2>
+                    <p><strong>Our Mission:</strong> We strive to meet the needs of the whole child by providing a culturally sensitive, safe, and healthy environment. Every child develops academically, cognitively, socially-emotionally, and physically. Families and staff feel inspired to reach their fullest potential.</p>
+                    
+                    <div class="philosophy">
+                        <h3>Our Classroom Philosophy</h3>
+                        <ul>
+                            <li>🏫 Safe, engaging classroom environment</li>
+                            <li>🤝 Respectful, inclusive community</li>
+                            <li>🎨 Learning through play & exploration</li>
+                            <li>❤️ Nurturing each child's unique development</li>
+                        </ul>
+                    </div>
+                    
+                    <p style="margin-top: 1.5rem;"><strong>About Me:</strong> I'm Mrs. K, and I love reading storybooks and doing crafts with toddlers! [Add your qualifications and experience here]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="section hidden">
+        <div class="schedule">
+            <h2>Daily Classroom Schedule</h2>
+            <div class="schedule-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Activity</th>
+                            <th>Icon</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-col">7:00 AM</td>
+                            <td>Drop Off</td>
+                            <td class="icon-col">🚪</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">8:00 AM</td>
+                            <td>Breakfast</td>
+                            <td class="icon-col">🍽️</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">8:30 AM</td>
+                            <td>Free Play</td>
+                            <td class="icon-col">🧸</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">9:00-9:30 AM</td>
+                            <td>Playground Time</td>
+                            <td class="icon-col">🛝</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">10:00-10:40 AM</td>
+                            <td>Free Play</td>
+                            <td class="icon-col">🎨</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">11:00 AM</td>
+                            <td>Lunch</td>
+                            <td class="icon-col">🥪</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">12:00 PM</td>
+                            <td>Nap Time</td>
+                            <td class="icon-col">💤</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">2:00 PM</td>
+                            <td>Wake Up / Snack</td>
+                            <td class="icon-col">🍎</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">3:00 PM</td>
+                            <td>Art Activity</td>
+                            <td class="icon-col">✂️</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">4:00 PM</td>
+                            <td>Music Time</td>
+                            <td class="icon-col">🎵</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">5:00 PM</td>
+                            <td>Free Play / Snack / Calming Time</td>
+                            <td class="icon-col">🧩</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">6:00 PM</td>
+                            <td>Pickup</td>
+                            <td class="icon-col">👋</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section hidden">
+        <div class="resources">
+            <h2>Parent Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3>📞 Contact Information</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>📧</span>
+                            <span><strong>Email:</strong> [Your Email Here]</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📱</span>
+                            <span><strong>Phone:</strong> [Your Phone Here]</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>🕐</span>
+                            <span><strong>Office Hours:</strong> [Your Hours Here]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <h3>💡 Parent Tips</h3>
+                    <ul>
+                        <li>💤 Maintain consistent nap and meal schedules at home</li>
+                        <li>🎨 Encourage simple art or music activities together</li>
+                        <li>🧸 Engage in safe, guided play with your toddler</li>
+                        <li>📚 Read together daily - even just 10 minutes!</li>
+                        <li>🗣️ Talk to your child throughout the day to build language</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3>📥 Helpful Links & Downloads</h3>
+                    <ul>
+                        <li>📄 Monthly Calendar (PDF)</li>
+                        <li>📄 Classroom Policies (PDF)</li>
+                        <li>📄 Permission Forms (PDF)</li>
+                        <li>🌐 Toddler Development Resources</li>
+                        <li>🌐 Health & Safety Guidelines</li>
+                        <li>🌐 Activity Ideas for Home</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multimedia Section -->
+    <section id="multimedia" class="section hidden">
+        <div class="multimedia">
+            <h2>Home Learning Activities</h2>
+            <p class="multimedia-intro">Explore fun songs, stories, and activities you can do at home with your child!</p>
+            
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">🎨</div>
+                    <div class="video-info">
+                        <h3>5-Minute Toddler Craft</h3>
+                        <p>Simple sensory craft using household items. Perfect for developing fine motor skills!</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🎵</div>
+                    <div class="video-info">
+                        <h3>Sing-Along Songs</h3>
+                        <p>Classic toddler songs with movements. Great for language development and fun!</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">📚</div>
+                    <div class="video-info">
+                        <h3>Story Time Favorites</h3>
+                        <p>Our classroom's favorite books read aloud. Encourage literacy at home!</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🤸</div>
+                    <div class="video-info">
+                        <h3>Movement & Dance</h3>
+                        <p>Easy movement activities to get the wiggles out and build gross motor skills!</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🧩</div>
+                    <div class="video-info">
+                        <h3>Learning Through Play</h3>
+                        <p>Simple games that teach colors, shapes, and counting in a fun way!</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">🍳</div>
+                    <div class="video-info">
+                        <h3>Toddler-Friendly Snacks</h3>
+                        <p>Healthy, easy snacks your little one can help prepare. Builds independence!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Mrs. K's 1-Year-Old Classroom | Creating magical learning moments every day 🌟</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                // Smooth scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Show home section by default
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
